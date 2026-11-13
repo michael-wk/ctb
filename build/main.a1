@@ -1,11 +1,9 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="3604229417967333637">
+<analyzerinfo hash="11874391730863693801">
   <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="main" lineNumber="6"/>
+    <functiondecl functionName="main" lineNumber="9"/>
     <functioncall functionName="clock_init"/>
     <functioncall functionName="clock_peripherals_enable"/>
-    <functioncall functionName="gpio_debug_matrix_init"/>
     <functioncall functionName="interrupt_peripherals_enable"/>
-    <functioncall functionName="timer_debug_init"/>
   </FileInfo>
 </analyzerinfo>

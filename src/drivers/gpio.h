@@ -47,26 +47,29 @@ typedef enum
 // bits 7:4 - gpio port     | A = 0, F = 6
 // bits 3:0 - pin number    | 0 to 15
 // ROWS:
-#define MATRIX_C0 (uint8_t)((3U << 4U) & (2U))
-#define MATRIX_C1 (uint8_t)((2U << 4U) & (12U))
-#define MATRIX_C2 (uint8_t)((2U << 4U) & (11U))
-#define MATRIX_C3 (uint8_t)((2U << 4U) & (10U))
+#define MATRIX_C0 (uint8_t)((3U << 4U) | (2U))
+#define MATRIX_C1 (uint8_t)((2U << 4U) | (12U))
+#define MATRIX_C2 (uint8_t)((2U << 4U) | (11U))
+#define MATRIX_C3 (uint8_t)((2U << 4U) | (10U))
 // COLUMNS:
 #define MATRIX_RA (uint8_t)(0U)
 #define MATRIX_RB (uint8_t)(1U)
 #define MATRIX_RC (uint8_t)(4U)
 #define MATRIX_RD (uint8_t)((1U << 4U))
-#define MATRIX_RE (uint8_t)((2U << 4U) & (1U))
+#define MATRIX_RE (uint8_t)((2U << 4U) | (1U))
 #define MATRIX_RF (uint8_t)((2U << 4U))
 
 void gpio_init(uint8_t pin_info, GPIO_Mode mode);
 
 //===========================================================================
 // LED matrix
+// !! THIS IS INCORRECT < & 1 doesn't guarantee high 
+#define MATRIX_POSITION(row, c_0, c_1, c_2, c_3) ((uint8_t)((row) << 4U) | ( \
+            ((c_0) & 1U) | (((c_1) & 1U) << 1U) | (((c_2) & 1U) << 2U) | (((c_3) & 1U) << 3U)))
 
 // Matrix Row & Position getter macros.
-//#define MATRIX_ROW(p) ((uint8_t)(p >> 4))
-//#define MATRIX_COLUMN(p) ((uint8_t)(p & 0xFU))
+#define MATRIX_ROW(position) ((uint8_t)(position >> 4))
+#define MATRIX_COLUMN(position) ((uint8_t)(position & 0xFU))
 
 // initializes the GPIOs of LED matrix
 void led_init(void);

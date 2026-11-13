@@ -1,15 +1,58 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="15588745028553947044">
-  <FileInfo check="ctu">
-<function-call call-id="/home/michaelwk/Projects/ctb/src/drivers/gpio.h:62:6" call-funcname="gpio_init" call-argnr="1" file="/home/michaelwk/Projects/ctb/src/drivers/gpio.c" line="18" col="14" call-argexpr="(uint8_t)((3U&lt;&lt;4U)&amp;2U)" call-argvaluetype="0" call-argvalue="0"/><function-call call-id="/home/michaelwk/Projects/ctb/src/drivers/gpio.h:62:6" call-funcname="gpio_init" call-argnr="1" file="/home/michaelwk/Projects/ctb/src/drivers/gpio.c" line="19" col="14" call-argexpr="(uint8_t)((2U&lt;&lt;4U)&amp;12U)" call-argvaluetype="0" call-argvalue="0"/><function-call call-id="/home/michaelwk/Projects/ctb/src/drivers/gpio.h:62:6" call-funcname="gpio_init" call-argnr="1" file="/home/michaelwk/Projects/ctb/src/drivers/gpio.c" line="20" col="14" call-argexpr="(uint8_t)((2U&lt;&lt;4U)&amp;11U)" call-argvaluetype="0" call-argvalue="0"/><function-call call-id="/home/michaelwk/Projects/ctb/src/drivers/gpio.h:62:6" call-funcname="gpio_init" call-argnr="1" file="/home/michaelwk/Projects/ctb/src/drivers/gpio.c" line="21" col="14" call-argexpr="(uint8_t)((2U&lt;&lt;4U)&amp;10U)" call-argvaluetype="0" call-argvalue="0"/>  </FileInfo>
-  <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="gpio_init" lineNumber="7"/>
-    <functiondecl functionName="led_init" lineNumber="16"/>
-    <functiondecl functionName="gpio_debug_matrix_init" lineNumber="38"/>
-    <functiondecl functionName="gpio_debug_matrix_toggle" lineNumber="56"/>
-    <functiondecl functionName="gpio_debug_init" lineNumber="90"/>
-    <functiondecl functionName="gpio_debug_toggle_pin" lineNumber="98"/>
-    <functioncall functionName="OUTPUT"/>
-    <functioncall functionName="gpio_init"/>
+<analyzerinfo hash="4337149386806706080">
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::MODER&apos; is never used." verbose="struct member &apos;GPIO_Type::MODER&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="20" column="23"/>
+            <symbol>GPIO_Type::MODER</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::OTYPER&apos; is never used." verbose="struct member &apos;GPIO_Type::OTYPER&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="21" column="23"/>
+            <symbol>GPIO_Type::OTYPER</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::OSPEEDR&apos; is never used." verbose="struct member &apos;GPIO_Type::OSPEEDR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="22" column="23"/>
+            <symbol>GPIO_Type::OSPEEDR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::PUPDR&apos; is never used." verbose="struct member &apos;GPIO_Type::PUPDR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="23" column="23"/>
+            <symbol>GPIO_Type::PUPDR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::IDR&apos; is never used." verbose="struct member &apos;GPIO_Type::IDR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="24" column="23"/>
+            <symbol>GPIO_Type::IDR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::ODR&apos; is never used." verbose="struct member &apos;GPIO_Type::ODR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="25" column="23"/>
+            <symbol>GPIO_Type::ODR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::BSRR&apos; is never used." verbose="struct member &apos;GPIO_Type::BSRR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="26" column="23"/>
+            <symbol>GPIO_Type::BSRR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::LCKR&apos; is never used." verbose="struct member &apos;GPIO_Type::LCKR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="27" column="23"/>
+            <symbol>GPIO_Type::LCKR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::AFLR&apos; is never used." verbose="struct member &apos;GPIO_Type::AFLR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="28" column="23"/>
+            <symbol>GPIO_Type::AFLR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::AFHR&apos; is never used." verbose="struct member &apos;GPIO_Type::AFHR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="29" column="23"/>
+            <symbol>GPIO_Type::AFHR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;GPIO_Type::BRR&apos; is never used." verbose="struct member &apos;GPIO_Type::BRR&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="30" column="23"/>
+            <symbol>GPIO_Type::BRR</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;Anonymous0::s&apos; is never used." verbose="struct member &apos;Anonymous0::s&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="91" column="9"/>
+            <symbol>Anonymous0::s</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;Anonymous1::set&apos; is never used." verbose="struct member &apos;Anonymous1::set&apos; is never used." cwe="563" file0="/home/michaelwk/Projects/ctb/src/drivers/gpio.h">
+            <location file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="107" column="22"/>
+            <symbol>Anonymous1::set</symbol>
+        </error>
+  <FileInfo check="Class">
+<class name="GPIO_Type" file="/home/michaelwk/Projects/ctb/src/drivers/gpio.h" line="18" col="9" hash="15462056012874312051"/>
   </FileInfo>
 </analyzerinfo>

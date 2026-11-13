@@ -1,1 +1,1 @@
-main call:[clock_init,clock_peripherals_enable,gpio_debug_matrix_init,interrupt_peripherals_enable,timer_debug_init]
+main call:[clock_init,clock_peripherals_enable,interrupt_peripherals_enable]
