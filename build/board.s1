@@ -1,0 +1,2 @@
+game_board_init global:[game_board]
+game_board_step global:[game_board] call:[led_clear_row,led_toggle_row]

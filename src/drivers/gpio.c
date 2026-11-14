@@ -1,11 +1,16 @@
 #include "gpio.h"
-#include <stdint.h>
 #include "mem.h"
 
+#include <stddef.h>
 
 // GPIO HAL:
+//===========================================================
+
 void gpio_init(uint8_t pin_info, GPIO_Mode mode)
 {
+    _Static_assert(offsetof(GPIO_Type, BSRR) == 0x18, "GPIO layout incorrect.");
+    _Static_assert(sizeof(GPIO_Type) == 0x2C, "GPIO size incorrect");
+    
     uint8_t pin_num = GPIO_PIN(pin_info);
     GPIO_Type* gpio = GPIO(GPIO_BANK(pin_info));
     gpio->MODER &= (3U << (pin_num * 2));
@@ -13,17 +18,57 @@ void gpio_init(uint8_t pin_info, GPIO_Mode mode)
 }
 
 // LED driver:
+//===========================================================
+
 void led_init(void)
 {
     gpio_init(MATRIX_C0, OUTPUT);
     gpio_init(MATRIX_C1, OUTPUT);
     gpio_init(MATRIX_C2, OUTPUT);
     gpio_init(MATRIX_C3, OUTPUT);
+
+    gpio_init(MATRIX_RA, OUTPUT);
+    gpio_init(MATRIX_RB, OUTPUT);
+    gpio_init(MATRIX_RC, OUTPUT);
+    gpio_init(MATRIX_RD, OUTPUT);
+    gpio_init(MATRIX_RE, OUTPUT);
+    gpio_init(MATRIX_RF, OUTPUT);
 }
 
 
+void led_toggle_row(uint8_t row_data)
+{
+    uint8_t row = MATRIX_ROW(row_data);
+    uint8_t columns = MATRIX_COLUMN(row_data);
 
+    // row on:
+    uint8_t row_pin_data = matrix_rows[row];
+    GPIO(GPIO_BANK(row_pin_data))->BSRR = (1 << GPIO_PIN(row_pin_data));
 
+    // columns on:
+    uint8_t i = 0;
+    while (columns > 0)
+    {
+        // if the bit is high, setting that column high;
+        if (columns & 1U) 
+        {
+            uint8_t pin_data = matrix_columns[i];
+            GPIO(GPIO_BANK(pin_data))->BSRR = (1U << GPIO_PIN(pin_data));
+            //uint8_t bank = GPIO_BANK(pin_data);
+            //uint8_t pin = GPIO_PIN(pin_data);
+            //GPIO_Type* gpio = GPIO(bank);
+            //gpio->BSRR | (1U << pin);
+        }
+        columns >>= 1U;
+        i++;
+    }
+}
+
+void led_clear_row(uint8_t row_data)
+{
+    // just need the row, then can clear all the columns
+    //
+}
 
 
 // DEBUG / TESTING FUNCTIONS:
@@ -35,78 +80,78 @@ void led_init(void)
  * PC0  - b (row 0 NPN base GPIO out)
  * PC1  - c (row 1 NPN base GPIO out)
 */ 
-void gpio_debug_matrix_init()
-{
-    m_info.s = 0;
-   //PA0
-   REG(GPIO_Base_Addr) &= ~(3U << 0U); // clear
-   REG(GPIO_Base_Addr) |= (1U << 0U); // MODER GPOut
-   //PA1
-   REG(GPIO_Base_Addr) &= ~(3U << (1U * 2U)); // clear
-   REG(GPIO_Base_Addr) |= (1U << (1U * 2U)); // MODER GPOut
-   //PC0
-   REG(GPIO_Base_Addr + 0x800U) &= ~(3U << 0U); // clear
-   REG(GPIO_Base_Addr + 0x800U) |= (1U << 0U); // MODER GPOut
-   //PC1
-   //REG(GPIO_Base_Addr + 0x800U) &= ~(3U << (1U * 2U)); // clear
-   //REG(GPIO_Base_Addr + 0x800U) |= (1U << (1U * 2U)); // MODER GPOut
-}
+//void gpio_debug_matrix_init()
+//{
+//    m_info.s = 0;
+//   //PA0
+//   REG(GPIO_Base_Addr) &= ~(3U << 0U); // clear
+//   REG(GPIO_Base_Addr) |= (1U << 0U); // MODER GPOut
+//   //PA1
+//   REG(GPIO_Base_Addr) &= ~(3U << (1U * 2U)); // clear
+//   REG(GPIO_Base_Addr) |= (1U << (1U * 2U)); // MODER GPOut
+//   //PC0
+//   REG(GPIO_Base_Addr + 0x800U) &= ~(3U << 0U); // clear
+//   REG(GPIO_Base_Addr + 0x800U) |= (1U << 0U); // MODER GPOut
+//   //PC1
+//   //REG(GPIO_Base_Addr + 0x800U) &= ~(3U << (1U * 2U)); // clear
+//   //REG(GPIO_Base_Addr + 0x800U) |= (1U << (1U * 2U)); // MODER GPOut
+//}
+//
+//
+//void gpio_debug_matrix_toggle()
+//{
+//    if (m_info.s == 0)
+//    {
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 16U);
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 17U);
+//        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 16U);
+//    }
+//    else if (m_info.s == 1)
+//    {
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 1U);
+//        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 16U);
+//    }
+//    else if (m_info.s == 2)
+//    {
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 17U);
+//        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 0U);
+//    }
+//    else if (m_info.s == 3)
+//    {
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 1U);
+//        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 0U);
+//    }
+//
+//    m_info.s++;
+//    if (m_info.s > 3) 
+//    {
+//        m_info.s = 0;
+//    }
+//}
 
-
-void gpio_debug_matrix_toggle()
-{
-    if (m_info.s == 0)
-    {
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 16U);
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 17U);
-        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 16U);
-    }
-    else if (m_info.s == 1)
-    {
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 1U);
-        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 16U);
-    }
-    else if (m_info.s == 2)
-    {
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 17U);
-        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 0U);
-    }
-    else if (m_info.s == 3)
-    {
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 1U);
-        REG(GPIO_Base_Addr + 0x800U + 0x18U) |= (0x1U << 0U);
-    }
-
-    m_info.s++;
-    if (m_info.s > 3) 
-    {
-        m_info.s = 0;
-    }
-}
-
-void gpio_debug_init(void)
-{
-   REG(GPIO_Base_Addr) &= ~(3U << 0U); // clear
-   REG(GPIO_Base_Addr) |= (1U << 0U); // MODER GPOut
-    
-   gpio_debug.set = 0;
-}
-
-void gpio_debug_toggle_pin(void)
-{
-    if (gpio_debug.set) // toggle off
-    {
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 16U);
-        gpio_debug.set = 0;
-    } else // toggle on
-    {
-        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
-        gpio_debug.set = 1;
-    }
-}
+//void gpio_debug_init(void)
+//{
+//   REG(GPIO_Base_Addr) &= ~(3U << 0U); // clear
+//   REG(GPIO_Base_Addr) |= (1U << 0U); // MODER GPOut
+//    
+//   gpio_debug.set = 0;
+//}
+//
+//void gpio_debug_toggle_pin(void)
+//{
+//    if (gpio_debug.set) // toggle off
+//    {
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 16U);
+//        gpio_debug.set = 0;
+//    } else // toggle on
+//    {
+//        REG(GPIO_Base_Addr + 0x18U) |= (0x1U << 0U);
+//        gpio_debug.set = 1;
+//    }
+//}
 
 
 //void gpio_debug_matrix_toggle(uint8_t row, uint8_t column)

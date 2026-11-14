@@ -3,7 +3,6 @@
 
 #include <stdint.h>
 
-
 /* GPIO Driver
  * 
  * 
@@ -46,12 +45,12 @@ typedef enum
 // the pin info contains data of GPIO port & pin number
 // bits 7:4 - gpio port     | A = 0, F = 6
 // bits 3:0 - pin number    | 0 to 15
-// ROWS:
+// COLUMNS:
 #define MATRIX_C0 (uint8_t)((3U << 4U) | (2U))
 #define MATRIX_C1 (uint8_t)((2U << 4U) | (12U))
 #define MATRIX_C2 (uint8_t)((2U << 4U) | (11U))
 #define MATRIX_C3 (uint8_t)((2U << 4U) | (10U))
-// COLUMNS:
+// ROWS:
 #define MATRIX_RA (uint8_t)(0U)
 #define MATRIX_RB (uint8_t)(1U)
 #define MATRIX_RC (uint8_t)(4U)
@@ -59,13 +58,47 @@ typedef enum
 #define MATRIX_RE (uint8_t)((2U << 4U) | (1U))
 #define MATRIX_RF (uint8_t)((2U << 4U))
 
+// Matrix row pin data array
+static uint8_t matrix_rows[] =
+{
+    MATRIX_RA, MATRIX_RB, MATRIX_RC, MATRIX_RD, MATRIX_RE, MATRIX_RF
+};
+
+// Matrix column pin data array
+static uint8_t matrix_columns[] = 
+{ 
+    MATRIX_C0, MATRIX_C1, MATRIX_C2, MATRIX_C3 
+};
+
 void gpio_init(uint8_t pin_info, GPIO_Mode mode);
 
+//typedef enum
+//{
+//    C0 = MATRIX_C0,
+//    C1 = MATRIX_C1,
+//    C2 = MATRIX_C2,
+//    C3 = MATRIX_C3
+//} Matrix_Rows;
+//
+//typedef enum
+//{
+//    RA = MATRIX_RA,
+//    RB = MATRIX_RB,
+//    RC = MATRIX_RC,
+//    RD = MATRIX_RD,
+//    RE = MATRIX_RE,
+//    RF = MATRIX_RF
+
+//} Matrix_Columns;
 //===========================================================================
-// LED matrix
-// !! THIS IS INCORRECT < & 1 doesn't guarantee high 
+// LED matrix GPIO drivers
+
+// ! columns take 0 as low and 1 as high
 #define MATRIX_POSITION(row, c_0, c_1, c_2, c_3) ((uint8_t)((row) << 4U) | ( \
             ((c_0) & 1U) | (((c_1) & 1U) << 1U) | (((c_2) & 1U) << 2U) | (((c_3) & 1U) << 3U)))
+
+// need a matrix_position from ((uint8)row, (uint8)column)
+#define MATRIX_ROW_DATA(row, columns) ((uint8_t)((row) << 4U) |((columns) & 0xFU))
 
 // Matrix Row & Position getter macros.
 #define MATRIX_ROW(position) ((uint8_t)(position >> 4))
@@ -74,45 +107,46 @@ void gpio_init(uint8_t pin_info, GPIO_Mode mode);
 // initializes the GPIOs of LED matrix
 void led_init(void);
 
+
 /* Toggles passed rows on passed column of the matrix
  * - bits 0:3 - row data
  * - bits 4:7 - column data
-*/ 
-void led_toggle_column(uint8_t position);
+*/
+void led_toggle_row(uint8_t row_data);
 
 
-void led_clear_column(uint8_t column);
+void led_clear_row(uint8_t row_data);
 
 
 // LED matrix GPIO DEBUG AND EXPERIMENT: (2x1 matrix)
 //==========================================================
 
-static struct {
-    int s;
-} m_info;
+//static struct {
+//    int s;
+//} m_info;
 /* Initializes GPIO pins for 2x1 matrix debug:
  * PA0  - a (column 0) GPIO out
  * PA1  - b (column 1) GPIO out
  * PC0  - b (row 0 NPN base GPIO out)
  * PC1  - c (row 1 NPN base GPIO out)
 */ 
-void gpio_debug_matrix_init();
+//void gpio_debug_matrix_init();
 
-void gpio_debug_matrix_toggle();
+//void gpio_debug_matrix_toggle();
 
 // Basic GPIO Debug (LED blink:)
 //==========================================================
-static struct
-{
-    volatile uint8_t set;
-} gpio_debug;
+//static struct
+//{
+//    volatile uint8_t set;
+//} gpio_debug;
 
 /* Sets up debug pin (PA0) as GPIO out to blink test LED
 */ 
-void gpio_debug_init(void);
+//void gpio_debug_init(void);
 
 /* Toggles GPIO PA0 high or low depending on current state
 */ 
-void gpio_debug_toggle_pin(void);
+//void gpio_debug_toggle_pin(void);
 
 #endif

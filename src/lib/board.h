@@ -13,9 +13,16 @@
  
 #define MAT_SIZE 6
 
+#define MATRIX_PREV_ROW(row_data) ((uint8_t)((row_data) >> 0xFU))
+#define MATRIX_CURRENT_ROW(row_data) ((uint8_t)((row_data) & 0xFU))
+
 static struct
 {
-    uint8_t current_row;
+    /* row data:
+     * bits 15:8 - previously drawn row
+     * bits  7:0 - current drawing row
+    */ 
+    uint16_t row_data;
     uint8_t matrix[MAT_SIZE];
 
 } game_board;
@@ -24,7 +31,8 @@ static struct
 */ 
 void game_board_init(void);
 
-/*
+/* Steps LED matrix's draw cycle
+ * Called 6x per draw frame (once per row)
 */ 
 void game_board_step(void);
 

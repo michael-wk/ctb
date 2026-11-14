@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="11874391730863693801">
+<analyzerinfo hash="7224367927015321263">
   <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="main" lineNumber="9"/>
+    <functiondecl functionName="main" lineNumber="11"/>
     <functioncall functionName="clock_init"/>
     <functioncall functionName="clock_peripherals_enable"/>
+    <functioncall functionName="game_board_init"/>
+    <functioncall functionName="game_board_step"/>
     <functioncall functionName="interrupt_peripherals_enable"/>
   </FileInfo>
 </analyzerinfo>

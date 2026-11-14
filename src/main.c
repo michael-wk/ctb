@@ -3,6 +3,8 @@
 #include "drivers/gpio.h"
 #include "drivers/timer.h"
 
+#include "lib/board.h"
+
 /*
 */ 
 
@@ -14,9 +16,11 @@ int main()
 
     // enable interrupts
     interrupt_peripherals_enable();
-    
-    // board init
 
+    // board init
+    game_board_init();
+
+    game_board_step();
     for(;;);
 }
 

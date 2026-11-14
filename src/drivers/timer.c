@@ -40,5 +40,5 @@ void TIM3_Handler(void)
    // clear UIF
    REG(TIM3_Base_Addr + 0x10U) &= ~(1U);
 
-   gpio_debug_matrix_toggle();
+   //gpio_debug_matrix_toggle();
 }

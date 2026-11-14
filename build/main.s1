@@ -1,1 +1,1 @@
-main call:[clock_init,clock_peripherals_enable,interrupt_peripherals_enable]
+main call:[clock_init,clock_peripherals_enable,game_board_init,game_board_step,interrupt_peripherals_enable]
