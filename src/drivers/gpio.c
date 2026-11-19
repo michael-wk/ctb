@@ -8,17 +8,30 @@
 
 void gpio_init(uint8_t pin_info, GPIO_Mode mode)
 {
+    mode = (uint32_t)(mode);
     _Static_assert(offsetof(GPIO_Type, BSRR) == 0x18, "GPIO layout incorrect.");
     _Static_assert(sizeof(GPIO_Type) == 0x2C, "GPIO size incorrect");
     
     uint8_t pin_num = GPIO_PIN(pin_info);
     GPIO_Type* gpio = GPIO(GPIO_BANK(pin_info));
-    gpio->MODER &= (3U << (pin_num * 2));
+    gpio->MODER &= ~(3U << (pin_num * 2));
     gpio->MODER |= (mode << (pin_num * 2));
 }
 
 // LED driver:
 //===========================================================
+
+// Matrix row pin data array
+static uint8_t matrix_rows[] =
+{
+    MATRIX_RA, MATRIX_RB, MATRIX_RC, MATRIX_RD, MATRIX_RE, MATRIX_RF
+};
+
+// Matrix column pin data array
+static uint8_t matrix_columns[] = 
+{ 
+    MATRIX_C0, MATRIX_C1, MATRIX_C2, MATRIX_C3 
+};
 
 void led_init(void)
 {
@@ -53,6 +66,7 @@ void led_toggle_row(uint8_t row_data)
         if (columns & 1U) 
         {
             uint8_t pin_data = matrix_columns[i];
+
             GPIO(GPIO_BANK(pin_data))->BSRR = (1U << GPIO_PIN(pin_data));
             //uint8_t bank = GPIO_BANK(pin_data);
             //uint8_t pin = GPIO_PIN(pin_data);
@@ -67,7 +81,16 @@ void led_toggle_row(uint8_t row_data)
 void led_clear_row(uint8_t row_data)
 {
     // just need the row, then can clear all the columns
-    //
+    uint8_t row = MATRIX_ROW(row_data);
+    int row_pin_data = matrix_rows[row];
+    GPIO(GPIO_BANK(row_pin_data))->BSRR = (1U << (16 + GPIO_PIN(row_pin_data)));
+
+    for (int i = 0; i < 4; i++)
+    {
+
+        uint8_t pin_data = matrix_columns[i];
+        GPIO(GPIO_BANK(pin_data))->BSRR = (1U << (16+ GPIO_PIN(pin_data)));
+    }
 }
 
 

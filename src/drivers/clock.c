@@ -31,6 +31,9 @@ void clock_init(void)
     REG(RCC_Base_Addr) |= (1U << 24U);
     while (!(REG(RCC_Base_Addr) & (1U << 25U)));
 
+    // FLACE_ACR: latency=1, prefetch buffer enable
+    REG(0x40022000U) |= (1U << 0U) | (1U << 4U);
+
     // PLLCLK as SYSCLK source (SW: b10, SWS b10)
     REG(RCC_Base_Addr + 0x04U) &= ~(3U << 0U);
     REG(RCC_Base_Addr + 0x04U) |= (2U << 0U);
@@ -46,9 +49,17 @@ void clock_peripherals_enable(void)
     // GPIOA enable
     REG(RCC_Base_Addr + 0x14U) |= (1U << 17U);
 
+    // GPIOB enable
+    REG(RCC_Base_Addr + 0x14U) |= (1U << 18U);
+
     // GPIOC enable
     REG(RCC_Base_Addr + 0x14U) |= (1U << 19U);
 
+    // GPIOD enable
+    REG(RCC_Base_Addr + 0x14U) |= (1U << 20U);
+    
+    // GPIOF enable
+    REG(RCC_Base_Addr + 0x14U) |= (1U << 22U);
 }
 
 

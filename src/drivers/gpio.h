@@ -58,17 +58,6 @@ typedef enum
 #define MATRIX_RE (uint8_t)((2U << 4U) | (1U))
 #define MATRIX_RF (uint8_t)((2U << 4U))
 
-// Matrix row pin data array
-static uint8_t matrix_rows[] =
-{
-    MATRIX_RA, MATRIX_RB, MATRIX_RC, MATRIX_RD, MATRIX_RE, MATRIX_RF
-};
-
-// Matrix column pin data array
-static uint8_t matrix_columns[] = 
-{ 
-    MATRIX_C0, MATRIX_C1, MATRIX_C2, MATRIX_C3 
-};
 
 void gpio_init(uint8_t pin_info, GPIO_Mode mode);
 
@@ -101,8 +90,8 @@ void gpio_init(uint8_t pin_info, GPIO_Mode mode);
 #define MATRIX_ROW_DATA(row, columns) ((uint8_t)((row) << 4U) |((columns) & 0xFU))
 
 // Matrix Row & Position getter macros.
-#define MATRIX_ROW(position) ((uint8_t)(position >> 4))
-#define MATRIX_COLUMN(position) ((uint8_t)(position & 0xFU))
+#define MATRIX_ROW(position) ((uint8_t)((position) >> 4))
+#define MATRIX_COLUMN(position) ((uint8_t)((position) & 0xFU))
 
 // initializes the GPIOs of LED matrix
 void led_init(void);

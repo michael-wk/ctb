@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="11690052621786901991">
+<analyzerinfo hash="10159251613179117753">
   <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="game_board_init" lineNumber="10"/>
-    <functiondecl functionName="game_board_step" lineNumber="19"/>
+    <functiondecl functionName="game_board_init" lineNumber="22"/>
+    <functiondecl functionName="game_board_step" lineNumber="31"/>
     <functioncall functionName="led_clear_row"/>
     <functioncall functionName="led_toggle_row"/>
   </FileInfo>

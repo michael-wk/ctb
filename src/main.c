@@ -20,8 +20,13 @@ int main()
     // board init
     game_board_init();
 
-    game_board_step();
-    for(;;);
+    led_init();
+    timer_led_init();
+    //game_board_step();
+    for(;;)
+    {
+        //game_board_step();
+    }
 }
 
     //gpio_debug_matrix_init();

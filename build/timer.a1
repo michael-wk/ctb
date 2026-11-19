@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="1351978548042717695">
+<analyzerinfo hash="16890323556957262206">
   <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="timer_debug_init" lineNumber="5"/>
-    <functiondecl functionName="TIM3_Handler" lineNumber="38"/>
+    <functiondecl functionName="timer_led_init" lineNumber="6"/>
+    <functiondecl functionName="TIM3_Handler" lineNumber="40"/>
+    <functioncall functionName="game_board_step"/>
   </FileInfo>
 </analyzerinfo>

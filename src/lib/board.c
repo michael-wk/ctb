@@ -7,11 +7,23 @@
 //    uint8_t matrix[MAT_SIZE];
 //} game_board
 
+struct
+{
+    /* row data:
+     * bits 15:8 - previously drawn row
+     * bits  7:0 - current drawing row
+    */ 
+    uint16_t row_data;
+    uint8_t matrix[MAT_SIZE];
+
+} game_board;
+
+
 void game_board_init(void)
 {
     // reset state of LED matrix is all off
     // @!!! TEMPORARILY INIT TO 1
-    for (int i = 0; i < MAT_SIZE; i++) game_board.matrix[i] = 1;
+    for (int i = 0; i < MAT_SIZE; i++) game_board.matrix[i] = 0b1111;
     game_board.row_data = 0;
 }
 
@@ -24,9 +36,10 @@ void game_board_step(void)
     led_clear_row(prev);
     led_toggle_row(current);
 
-    uint8_t next_row = (((current >> 4) + 1) < 6) ? ((current >> 4) + 1) : 0;
+    uint8_t next_row = (((current >> 4U) + 1) < 6) ? ((current >> 4U) + 1) : 0;
     // stepping row data
-    game_board.row_data <<= 0xFU;
-    game_board.row_data |= (MATRIX_ROW_DATA(next_row, game_board.matrix[next_row]));
+    game_board.row_data <<= 0x8U;
+    uint8_t db = game_board.matrix[next_row];
+    game_board.row_data |= (MATRIX_ROW_DATA(next_row, db));
 }
 

@@ -1,8 +1,9 @@
 #include "timer.h"
 #include "mem.h"
 #include "gpio.h"
+#include "../lib/board.h"
 
-void timer_debug_init(void)
+void timer_led_init(void)
 {
    // set pre div
    // set auto reload value
@@ -18,7 +19,7 @@ void timer_debug_init(void)
 
    // setting auto reload 
    REG(TIM3_Base_Addr + 0x2CU) &= ~(0xFFFFU);
-   REG(TIM3_Base_Addr + 0x2CU) |= (500U); // 100 ms;
+   REG(TIM3_Base_Addr + 0x2CU) |= (30U); // 30 ms;
 
    // setting UG in EGR to 1 to re-init counter, take auto reload val
    REG(TIM3_Base_Addr + 0x14U) |= (1U << 0U);
@@ -33,12 +34,13 @@ void timer_debug_init(void)
    REG(TIM3_Base_Addr) |= (1U << 0U);
 }
 
-/* Timer 3 interrupt handler
+/* Timer 3 interrupt handler4
+ * Calls game_board_step() 6 times per LED matrix refresh
 */
 void TIM3_Handler(void)
 {
    // clear UIF
    REG(TIM3_Base_Addr + 0x10U) &= ~(1U);
-
+   game_board_step();
    //gpio_debug_matrix_toggle();
 }

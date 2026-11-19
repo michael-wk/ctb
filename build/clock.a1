@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="11072899924087646461">
+<analyzerinfo hash="12636461170333864244">
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl functionName="clock_init" lineNumber="4"/>
-    <functiondecl functionName="clock_peripherals_enable" lineNumber="41"/>
+    <functiondecl functionName="clock_peripherals_enable" lineNumber="44"/>
   </FileInfo>
 </analyzerinfo>

@@ -13,19 +13,9 @@
  
 #define MAT_SIZE 6
 
-#define MATRIX_PREV_ROW(row_data) ((uint8_t)((row_data) >> 0xFU))
-#define MATRIX_CURRENT_ROW(row_data) ((uint8_t)((row_data) & 0xFU))
+#define MATRIX_PREV_ROW(row_data) ((uint8_t)((row_data) >> 8U))
+#define MATRIX_CURRENT_ROW(row_data) ((uint8_t)((row_data) & 0xFFU))
 
-static struct
-{
-    /* row data:
-     * bits 15:8 - previously drawn row
-     * bits  7:0 - current drawing row
-    */ 
-    uint16_t row_data;
-    uint8_t matrix[MAT_SIZE];
-
-} game_board;
 
 /* Initializes game board & allocates matrix.
 */ 
