@@ -1,1 +1,0 @@
-main call:[clock_init,clock_peripherals_enable,game_board_init,interrupt_peripherals_enable,led_init,timer_led_init]

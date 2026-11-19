@@ -1,2 +1,0 @@
-timer_led_init
-TIM3_Handler call:[game_board_step] noreturn:[game_board_step]

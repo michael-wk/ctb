@@ -1,4 +1,0 @@
-gpio_init call:[_Static_assert,offsetof,sizeof]
-led_init call:[gpio_init] noreturn:[gpio_init]
-led_toggle_row global:[matrix_columns,matrix_rows]
-led_clear_row global:[matrix_columns,matrix_rows]
