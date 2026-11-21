@@ -63,6 +63,8 @@ void clock_peripherals_enable(void)
 
     // I2C1 enable
     REG(RCC_Base_Addr + 0x1CU) |= (1U << 21);
+    // I2C1 clock source selection (SYSCLK)
+    REG(RCC_Base_Addr + 0x30U) |= (1U << 4);
 
 }
 
