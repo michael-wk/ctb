@@ -60,6 +60,10 @@ void clock_peripherals_enable(void)
     
     // GPIOF enable
     REG(RCC_Base_Addr + 0x14U) |= (1U << 22U);
+
+    // I2C1 enable
+    REG(RCC_Base_Addr + 0x1CU) |= (1U << 21);
+
 }
 
 

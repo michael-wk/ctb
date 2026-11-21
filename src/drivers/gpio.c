@@ -18,6 +18,32 @@ void gpio_init(uint8_t pin_info, GPIO_Mode mode)
     gpio->MODER |= (mode << (pin_num * 2));
 }
 
+
+// LCD Display gpio:
+//===========================================================
+
+void gpio_i2c1_init(void)
+{
+    // SCL config:
+    // initializing I2C1_SCL as alternate function
+    gpio_init(I2C1_SCL, ALT_FUNC);
+    // setting I2C1_SCL port output type to open drain
+    GPIO(GPIO_BANK(I2C1_SCL))->OTYPER |= (1U << GPIO_PIN(I2C1_SCL));
+    // setting alternate function to AF1
+    GPIO(GPIO_BANK(I2C1_SCL))->AFRH &= ~(0xFU << (GPIO_PIN(I2C1_SCL) - 8U));
+    GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << (GPIO_PIN(I2C1_SCL) - 8U));
+
+    // SDA config:
+    //initializing I2C1_SDA as alternate function
+    gpio_init(I2C1_SDA, ALT_FUNC);
+    // setting I2C1_SDA port output type to open drain
+    GPIO(GPIO_BANK(I2C1_SDA))->OTYPER |= (1U << GPIO_PIN(I2C1_SDA));
+    // setting alternate function to AF1
+    GPIO(GPIO_BANK(I2C1_SDA))->AFRH &= ~(0xFU << (GPIO_PIN(I2C1_SDA) - 8U));
+    GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << (GPIO_PIN(I2C1_SDA) - 8U));
+}
+
+
 // LED driver:
 //===========================================================
 

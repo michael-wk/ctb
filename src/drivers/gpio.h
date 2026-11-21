@@ -24,8 +24,8 @@ typedef struct
     volatile uint32_t ODR;
     volatile uint32_t BSRR;
     volatile uint32_t LCKR;
-    volatile uint32_t AFLR;
-    volatile uint32_t AFHR;
+    volatile uint32_t AFRL;
+    volatile uint32_t AFRH;
     volatile uint32_t BRR;
 } GPIO_Type;
 
@@ -61,24 +61,18 @@ typedef enum
 
 void gpio_init(uint8_t pin_info, GPIO_Mode mode);
 
-//typedef enum
-//{
-//    C0 = MATRIX_C0,
-//    C1 = MATRIX_C1,
-//    C2 = MATRIX_C2,
-//    C3 = MATRIX_C3
-//} Matrix_Rows;
-//
-//typedef enum
-//{
-//    RA = MATRIX_RA,
-//    RB = MATRIX_RB,
-//    RC = MATRIX_RC,
-//    RD = MATRIX_RD,
-//    RE = MATRIX_RE,
-//    RF = MATRIX_RF
 
-//} Matrix_Columns;
+
+// LCD Display gpio:
+//===========================================================
+
+#define I2C1_SCL (uint8_t)((1U << 4U) | 8U)
+#define I2C1_SDA (uint8_t)((1U << 4U) | 9U)
+
+// Initialies GPIO for I2C1
+// PB8: SCL, PB9: SDA, open drain
+void gpio_i2c1_init(void);
+
 //===========================================================================
 // LED matrix GPIO drivers
 

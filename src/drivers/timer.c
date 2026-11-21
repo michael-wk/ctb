@@ -19,7 +19,7 @@ void timer_led_init(void)
 
    // setting auto reload 
    REG(TIM3_Base_Addr + 0x2CU) &= ~(0xFFFFU);
-   REG(TIM3_Base_Addr + 0x2CU) |= (2777U); // .36 ms;
+   REG(TIM3_Base_Addr + 0x2CU) |= (1334U); // .36 ms;
 
    // setting UG in EGR to 1 to re-init counter, take auto reload val
    REG(TIM3_Base_Addr + 0x14U) |= (1U << 0U);
