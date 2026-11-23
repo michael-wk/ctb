@@ -30,8 +30,12 @@ void gpio_i2c1_init(void)
     // setting I2C1_SCL port output type to open drain
     GPIO(GPIO_BANK(I2C1_SCL))->OTYPER |= (1U << GPIO_PIN(I2C1_SCL));
     // setting alternate function to AF1
-    GPIO(GPIO_BANK(I2C1_SCL))->AFRH &= ~(0xFU << (GPIO_PIN(I2C1_SCL) - 8U));
-    GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << (GPIO_PIN(I2C1_SCL) - 8U));
+    GPIO(GPIO_BANK(I2C1_SCL))->AFRH &= ~(0xFU << ((GPIO_PIN(I2C1_SCL) - 8U) * 4U));
+    GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << ((GPIO_PIN(I2C1_SCL) - 8U) * 4U));
+    
+    // TEMPORARY pull up while backpack not connected
+    GPIO(GPIO_BANK(I2C1_SCL))->PUPDR &= ~(3U << (GPIO_PIN(I2C1_SCL) * 2U));
+    GPIO(GPIO_BANK(I2C1_SCL))->PUPDR |= ~(1U << (GPIO_PIN(I2C1_SCL) * 2U));
 
     // SDA config:
     //initializing I2C1_SDA as alternate function
@@ -39,9 +43,12 @@ void gpio_i2c1_init(void)
     // setting I2C1_SDA port output type to open drain
     GPIO(GPIO_BANK(I2C1_SDA))->OTYPER |= (1U << GPIO_PIN(I2C1_SDA));
     // setting alternate function to AF1
-    GPIO(GPIO_BANK(I2C1_SDA))->AFRH &= ~(0xFU << (GPIO_PIN(I2C1_SDA) - 8U));
-    GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << (GPIO_PIN(I2C1_SDA) - 8U));
+    GPIO(GPIO_BANK(I2C1_SDA))->AFRH &= ~(0xFU << ((GPIO_PIN(I2C1_SDA) - 8U) * 4U));
+    GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << ((GPIO_PIN(I2C1_SDA) - 8U) * 4U));
 
+    // TEMPORARY pull up while backpack not connected
+    GPIO(GPIO_BANK(I2C1_SDA))->PUPDR &= ~(3U << (GPIO_PIN(I2C1_SDA) * 2U));
+    GPIO(GPIO_BANK(I2C1_SDA))->PUPDR |= ~(1U << (GPIO_PIN(I2C1_SDA) * 2U));
 
     // Configuring TIMINGR
     // setting PRESC to 11 (48MHz / 12 = 4MHz tick)

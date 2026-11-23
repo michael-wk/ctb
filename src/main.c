@@ -1,3 +1,4 @@
+#include "drivers/mem.h"
 #include "drivers/clock.h"
 #include "drivers/interrupt.h"
 
@@ -20,8 +21,28 @@ int main()
     game_board_init();
     game_screen_init();
 
+    // i2c debug probing:
+    while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
+
+    REG(I2C1_Base_Addr + 0x04U) &= ~(0xFFU << 0U); // SADD reset
+    REG(I2C1_Base_Addr + 0x04u) |= (0x27U << 1);
+    
+    REG(I2C1_Base_Addr + 0x04U) &= ~(0x1U << 10U); // RD_WRN
+    REG(I2C1_Base_Addr + 0x04U) &= ~(0xFFU << 16U); //NBYTES
+    REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 25U); // AUTO END
+    REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 13U); // START
+
+    while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 4)))
+    {
+
+    }
+
+    uint8_t passed = 1;
+    passed++;
+
     for(;;)
     {
+
     }
 }
 
