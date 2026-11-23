@@ -1,31 +1,27 @@
 #include "drivers/clock.h"
 #include "drivers/interrupt.h"
-#include "drivers/gpio.h"
-#include "drivers/timer.h"
 
 #include "lib/board.h"
+#include "lib/screen.h"
 
 /*
 */ 
 
 int main()
 {
-    // enable clock
+    // Enabling RCC clock & peripherals clock.
     clock_init();
     clock_peripherals_enable();
 
-    // enable interrupts
+    // Enable interrupts.
     interrupt_peripherals_enable();
 
-    // board init
+    // Initializing game board.
     game_board_init();
+    game_screen_init();
 
-    led_init();
-    timer_led_init();
-    //game_board_step();
     for(;;)
     {
-        //game_board_step();
     }
 }
 

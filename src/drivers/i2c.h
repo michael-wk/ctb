@@ -3,7 +3,7 @@
 
 
 
-void i2c_debug_init(void);
+void i2c1_init(void);
 
 
 

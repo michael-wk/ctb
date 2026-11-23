@@ -41,6 +41,10 @@ void gpio_i2c1_init(void)
     // setting alternate function to AF1
     GPIO(GPIO_BANK(I2C1_SDA))->AFRH &= ~(0xFU << (GPIO_PIN(I2C1_SDA) - 8U));
     GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << (GPIO_PIN(I2C1_SDA) - 8U));
+
+
+    // Configuring TIMINGR
+    // setting PRESC to 11 (48MHz / 12 = 4MHz tick)
 }
 
 

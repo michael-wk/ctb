@@ -1,5 +1,6 @@
 #include "board.h"
 #include "../drivers/gpio.h"
+#include "../drivers/timer.h"
 
 //static struct
 //{
@@ -25,6 +26,11 @@ void game_board_init(void)
     // @!!! TEMPORARILY INIT TO 1
     for (int i = 0; i < MAT_SIZE; i++) game_board.matrix[i] = 0b1111;
     game_board.row_data = 0;
+
+    // Initializing led matrix
+    led_init();
+    // initializing led matrix refresh timer
+    timer_led_init();
 }
 
 
