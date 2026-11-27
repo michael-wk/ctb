@@ -19,8 +19,46 @@ int main()
 
     // Initializing game modules.
     //game_board_init();
-    //game_screen_init();
+    game_screen_init();
     game_input_init();
+
+    // testing I2C lcd
+    while ((REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_BUSY ));
+    
+    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_SADD(0x27U);
+
+    REG(I2C1_Base_Addr + I2C_CR2) &= ~(I2C_CR2_RD_WRN);
+    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_NBYTES(0x1U);
+    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_AUTOEND;
+    
+    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_START;
+
+    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_TXIS ) &&
+            !(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF));
+
+    if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_TXIS)
+    {
+        // writing TXDR
+        REG(I2C1_Base_Addr + I2C_TXDR) = 0x08U;
+        while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+
+        if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF)
+        {
+            // failed
+            REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+        }
+        else 
+        {
+            REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+            // successful transfer
+        }
+    }
+
+    for(;;)
+    {
+        game_input_poll();
+    }
+}
 
     // i2c debug probing:
     //volatile uint8_t found = 0;
@@ -78,14 +116,6 @@ int main()
     ////}
 
     //uint8_t passed = 1;
-    //passed++;
-
-    for(;;)
-    {
-        game_input_poll();
-    }
-}
-
     //gpio_debug_matrix_init();
     //gpio_debug_matrix_toggle();
     //timer_debug_init();

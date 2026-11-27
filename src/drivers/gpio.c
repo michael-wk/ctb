@@ -34,8 +34,8 @@ void gpio_i2c1_init(void)
     GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << ((GPIO_PIN(I2C1_SCL) - 8U) * 4U));
     
     // TEMPORARY pull up while backpack not connected
-    GPIO(GPIO_BANK(I2C1_SCL))->PUPDR &= ~(3U << (GPIO_PIN(I2C1_SCL) * 2U));
-    GPIO(GPIO_BANK(I2C1_SCL))->PUPDR |= ~(1U << (GPIO_PIN(I2C1_SCL) * 2U));
+    //GPIO(GPIO_BANK(I2C1_SCL))->PUPDR &= ~(3U << (GPIO_PIN(I2C1_SCL) * 2U));
+    //GPIO(GPIO_BANK(I2C1_SCL))->PUPDR |= ~(1U << (GPIO_PIN(I2C1_SCL) * 2U));
 
     // SDA config:
     //initializing I2C1_SDA as alternate function
@@ -47,8 +47,8 @@ void gpio_i2c1_init(void)
     GPIO(GPIO_BANK(I2C1_SCL))->AFRH |= (0x1U << ((GPIO_PIN(I2C1_SDA) - 8U) * 4U));
 
     // TEMPORARY pull up while backpack not connected
-    GPIO(GPIO_BANK(I2C1_SDA))->PUPDR &= ~(3U << (GPIO_PIN(I2C1_SDA) * 2U));
-    GPIO(GPIO_BANK(I2C1_SDA))->PUPDR |= ~(1U << (GPIO_PIN(I2C1_SDA) * 2U));
+    //GPIO(GPIO_BANK(I2C1_SDA))->PUPDR &= ~(3U << (GPIO_PIN(I2C1_SDA) * 2U));
+    //GPIO(GPIO_BANK(I2C1_SDA))->PUPDR |= ~(1U << (GPIO_PIN(I2C1_SDA) * 2U));
 
     // Configuring TIMINGR
     // setting PRESC to 11 (48MHz / 12 = 4MHz tick)
