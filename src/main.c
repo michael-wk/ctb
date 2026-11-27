@@ -23,24 +23,24 @@ int main()
     game_input_init();
 
     // i2c debug probing:
-    volatile uint8_t found = 0;
+    //volatile uint8_t found = 0;
 
-    for (uint8_t addr = 0x08; addr <= 0x77; addr++)
-    {
-        while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
-    
-        // address-only write: NBYTES = 0, AUTOEND, START
-        REG(I2C1_Base_Addr + 0x04U) = (addr << 1) | (1U << 25U) | (1U << 13U);
-    
-        while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 5U))); // wait for STOPF
-    
-        if (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 4U))) // no NACKF = ACK
-        {
-            found = addr;
-        }
-    
-        REG(I2C1_Base_Addr + 0x1CU) = (1U << 5U) | (1U << 4U); // clear STOPF, NACKF
-    }
+    //for (uint8_t addr = 0x08; addr <= 0x77; addr++)
+    //{
+    //    while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
+    //
+    //    // address-only write: NBYTES = 0, AUTOEND, START
+    //    REG(I2C1_Base_Addr + 0x04U) = (addr << 1) | (1U << 25U) | (1U << 13U);
+    //
+    //    while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 5U))); // wait for STOPF
+    //
+    //    if (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 4U))) // no NACKF = ACK
+    //    {
+    //        found = addr;
+    //    }
+    //
+    //    REG(I2C1_Base_Addr + 0x1CU) = (1U << 5U) | (1U << 4U); // clear STOPF, NACKF
+    //}
 
     //while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
 
@@ -82,7 +82,7 @@ int main()
 
     for(;;)
     {
-
+        game_input_poll();
     }
 }
 
