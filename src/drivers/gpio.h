@@ -101,6 +101,15 @@ void led_toggle_row(uint8_t row_data);
 void led_clear_row(uint8_t row_data);
 
 
+//===========================================================================
+// ADC GPIO drivers
+
+#define ADC_VRX (uint8_t)((2U << 4U) | 4U)
+#define ADC_VRY (uint8_t)((2U << 4U) | 5U)
+#define ADC_SW  (uint8_t)((1U << 4U) | 1U)
+
+
+
 // LED matrix GPIO DEBUG AND EXPERIMENT: (2x1 matrix)
 //==========================================================
 

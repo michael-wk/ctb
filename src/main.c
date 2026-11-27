@@ -4,7 +4,7 @@
 
 #include "lib/board.h"
 #include "lib/screen.h"
-
+#include "lib/input.h"
 /*
 */ 
 
@@ -17,28 +17,68 @@ int main()
     // Enable interrupts.
     interrupt_peripherals_enable();
 
-    // Initializing game board.
-    game_board_init();
-    game_screen_init();
+    // Initializing game modules.
+    //game_board_init();
+    //game_screen_init();
+    game_input_init();
 
     // i2c debug probing:
-    while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
+    volatile uint8_t found = 0;
 
-    REG(I2C1_Base_Addr + 0x04U) &= ~(0xFFU << 0U); // SADD reset
-    REG(I2C1_Base_Addr + 0x04u) |= (0x27U << 1);
-    
-    REG(I2C1_Base_Addr + 0x04U) &= ~(0x1U << 10U); // RD_WRN
-    REG(I2C1_Base_Addr + 0x04U) &= ~(0xFFU << 16U); //NBYTES
-    REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 25U); // AUTO END
-    REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 13U); // START
-
-    while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 4)))
+    for (uint8_t addr = 0x08; addr <= 0x77; addr++)
     {
-
+        while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
+    
+        // address-only write: NBYTES = 0, AUTOEND, START
+        REG(I2C1_Base_Addr + 0x04U) = (addr << 1) | (1U << 25U) | (1U << 13U);
+    
+        while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 5U))); // wait for STOPF
+    
+        if (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 4U))) // no NACKF = ACK
+        {
+            found = addr;
+        }
+    
+        REG(I2C1_Base_Addr + 0x1CU) = (1U << 5U) | (1U << 4U); // clear STOPF, NACKF
     }
 
-    uint8_t passed = 1;
-    passed++;
+    //while (REG(I2C1_Base_Addr + 0x18U) & (1U << 15U)); // wait for not BUSY
+
+    //REG(I2C1_Base_Addr + 0x04U) &= ~(0xFFU << 0U); // SADD reset
+    //REG(I2C1_Base_Addr + 0x04u) |= (0x27U << 1);
+    //
+    //REG(I2C1_Base_Addr + 0x04U) &= ~(0x1U << 10U); // RD_WRN
+    //REG(I2C1_Base_Addr + 0x04U) &= ~(0xFFU << 16U); //NBYTES
+    //REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 16U); //NBYTES
+    //REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 25U); // AUTO END
+    //REG(I2C1_Base_Addr + 0x04U) |= (0x1U << 13U); // START
+   
+    //// waiting for TXIS or NACKF
+    //while (!(REG(I2C1_Base_Addr + 0x18U) & (0x1U << 1U)) &&
+    //        !(REG(I2C1_Base_Addr + 0x18U) & (0x1U << 4U)));
+    //
+    //// if TXIS send one byte
+    //if (REG(I2C1_Base_Addr + 0x18U) & (0x1U << 1U))
+    //{
+    //    REG(I2C1_Base_Addr + 0x28) = 0x08U; // setting TXDR
+    //}
+
+    //// wait for STOPF
+    //while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 5U)));
+    //volatile uint32_t isr = REG(I2C1_Base_Addr + 0x18U); // break here: bit 4 = NACK
+    //                                                     // 
+    //// clear STOPF and NACKF
+    //REG(I2C1_Base_Addr + 0x1CU) = (1U << 5U) | (1U << 4U);
+    //// writing 0x08 to TXDR (backlight)
+    //                                              
+    ////while (!(REG(I2C1_Base_Addr + 0x18U) & (1U << 4)) &&
+    ////        !(REG(I2C1_Base_Addr + 0x18U) & (1U << 5)))
+    ////{
+
+    ////}
+
+    //uint8_t passed = 1;
+    //passed++;
 
     for(;;)
     {
