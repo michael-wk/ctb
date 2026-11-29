@@ -37,3 +37,46 @@ void i2c1_init(void)
 }
 
 
+uint8_t i2c1_write(uint8_t addr, const uint8_t *buf, uint8_t n)
+{
+    uint32_t isr;
+
+    // wait for bus idle
+    while (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_BUSY);
+
+    // whole CR2 in one write: address, write (RD_WRN = 0), n bytes, autoend, start
+    REG(I2C1_Base_Addr + I2C_CR2) = I2C_CR2_SADD(addr) | I2C_CR2_NBYTES(n)
+                                  | I2C_CR2_AUTOEND | I2C_CR2_START;
+
+    for (uint8_t i = 0; i < n; i++)
+    {
+        // wait until ready for a byte, or something went wrong
+        do {
+            isr = REG(I2C1_Base_Addr + I2C_ISR);
+        } while (!(isr & (I2C_ISR_TXIS | I2C_ISR_NACKF | I2C_ISR_ARLO | I2C_ISR_BERR)));
+
+        if (isr & (I2C_ISR_ARLO | I2C_ISR_BERR))
+        {
+            // bus error / lost arbitration: no STOP is coming, clear and bail
+            REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_ARLOCF | I2C_ICR_BERRCF;
+            return 2U;
+        }
+
+        if (isr & I2C_ISR_NACKF)
+        {
+            break; // hardware sends STOP itself after a NACK
+        }
+
+        REG(I2C1_Base_Addr + I2C_TXDR) = buf[i];
+    }
+
+    // wait for STOP (sent by AUTOEND, or automatically after a NACK)
+    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+
+    isr = REG(I2C1_Base_Addr + I2C_ISR);
+    REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+
+    return (isr & I2C_ISR_NACKF) ? 1U : 0U;
+}
+
+

@@ -1,6 +1,8 @@
 #ifndef _TIMER_
 #define _TIMER_
 
+#include <stdint.h>
+
 
 
 // LED Matrix Stepper Timer (TIM3)

@@ -1,6 +1,7 @@
 #include "drivers/mem.h"
 #include "drivers/clock.h"
 #include "drivers/interrupt.h"
+#include "drivers/systick.h"
 
 #include "lib/board.h"
 #include "lib/screen.h"
@@ -12,47 +13,121 @@ int main()
 {
     // Enabling RCC clock & peripherals clock.
     clock_init();
+    systick_init();
     clock_peripherals_enable();
 
     // Enable interrupts.
     interrupt_peripherals_enable();
 
     // Initializing game modules.
-    //game_board_init();
+    game_board_init();
     game_screen_init();
     game_input_init();
 
-    // testing I2C lcd
-    while ((REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_BUSY ));
-    
-    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_SADD(0x27U);
+    lcd_init();
 
-    REG(I2C1_Base_Addr + I2C_CR2) &= ~(I2C_CR2_RD_WRN);
-    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_NBYTES(0x1U);
-    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_AUTOEND;
-    
-    REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_START;
+    lcd_byte('H', 1U);
+    lcd_byte('A', 1U);
+    lcd_byte('P', 1U);
+    lcd_byte('P', 1U);
+    lcd_byte('Y', 1U);
+    lcd_byte(' ', 1U);
+    lcd_byte('B', 1U);
+    lcd_byte('I', 1U);
+    lcd_byte('R', 1U);
+    lcd_byte('T', 1U);
+    lcd_byte('H', 1U);
+    lcd_byte('D', 1U);
+    lcd_byte('A', 1U);
+    lcd_byte('Y', 1U);
 
-    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_TXIS ) &&
-            !(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF));
+    lcd_set_cursor(2,0);
 
-    if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_TXIS)
-    {
-        // writing TXDR
-        REG(I2C1_Base_Addr + I2C_TXDR) = 0x08U;
-        while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+    lcd_byte('G', 1U);
+    lcd_byte('E', 1U);
+    lcd_byte('O', 1U);
+    lcd_byte('R', 1U);
+    lcd_byte('G', 1U);
+    lcd_byte('I', 1U);
+    lcd_byte('A', 1U);
+    //// testing I2C lcd
+    //while ((REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_BUSY ));
+    //
+    //REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_SADD(0x27U);
 
-        if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF)
-        {
-            // failed
-            REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
-        }
-        else 
-        {
-            REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
-            // successful transfer
-        }
-    }
+    //REG(I2C1_Base_Addr + I2C_CR2) &= ~(I2C_CR2_RD_WRN);
+    //REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_NBYTES(0x1U);
+    //REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_AUTOEND;
+    //
+    //REG(I2C1_Base_Addr + I2C_CR2) |= I2C_CR2_START;
+
+    //while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_TXIS ) &&
+    //        !(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF));
+
+    //if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_TXIS)
+    //{
+    //    // SENDING 0x4B
+    //    // HIGH NIBBLE:
+    //    // writing TXDR                         7,6,5,4,BL,E,RW,RS
+    //    REG(I2C1_Base_Addr + I2C_TXDR) = (0x4U << 4) | LCD_RS | LCD_E | LCD_BL;  //0b1101U;
+    //    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+
+    //    if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF)
+    //    {
+    //        // failed
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //    }
+    //    else 
+    //    {
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //        // successful transfer
+    //    }
+
+    //    // LATCH:
+    //    REG(I2C1_Base_Addr + I2C_TXDR) = (0x4U << 4) | LCD_RS | LCD_BL;  //0b1101U;
+    //    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+
+    //    if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF)
+    //    {
+    //        // failed
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //    }
+    //    else 
+    //    {
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //        // successful transfer
+    //    }
+
+    //    // LOW NIBBLE
+    //    REG(I2C1_Base_Addr + I2C_TXDR) = (0xBU << 4) | LCD_RS | LCD_E | LCD_BL;  //0b1101U;
+    //    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+
+    //    if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF)
+    //    {
+    //        // failed
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //    }
+    //    else 
+    //    {
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //        // successful transfer
+    //    }
+
+
+    //    REG(I2C1_Base_Addr + I2C_TXDR) = (0xBU << 4) | LCD_RS | LCD_BL;  //0b1101U;
+    //    while (!(REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_STOPF));
+
+    //    if (REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_NACKF)
+    //    {
+    //        // failed
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //    }
+    //    else 
+    //    {
+    //        REG(I2C1_Base_Addr + I2C_ICR) = I2C_ICR_STOPCF | I2C_ICR_NACKCF;
+    //        // successful transfer
+    //    }
+    //}
 
     for(;;)
     {

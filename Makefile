@@ -23,9 +23,11 @@ LDFLAGS = -T link.ld -nostdlib
 LIBS	= -lc -lm -lgcc
 SRCS 	= src/main.c \
 		  src/startup.c \
+		  src/drivers/systick.c \
 		  src/drivers/clock.c \
 		  src/drivers/gpio.c \
 		  src/drivers/i2c.c \
+		  src/drivers/lcd.c \
 		  src/drivers/timer.c \
 		  src/drivers/interrupt.c \
 		  src/drivers/adc.c \
