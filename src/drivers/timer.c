@@ -5,6 +5,37 @@
 
 
 
+void timer_game_init(void)
+{
+   // setting prescaler
+   REG(TIM6_Base_Addr + 0x28U) &= ~(0xFFFFU);
+   REG(TIM6_Base_Addr + 0x28U) |= (47999U); // 48MHz / 48000 = 1kHz = 1ms tick
+
+   // setting auto reload
+   REG(TIM6_Base_Addr + 0x2CU) &= ~(0xFFFFU);
+   REG(TIM6_Base_Addr + 0x2CU) |= (15U); // (15 + 1) * 1ms = 16ms (~60fps)
+
+   // setting UG in EGR to 1 to re-init counter, load prescaler
+   REG(TIM6_Base_Addr + 0x14U) |= (1U << 0U);
+
+   // reset SR UIF (only flag in TIM6 SR, so writing 0 is safe)
+   REG(TIM6_Base_Addr + 0x10U) = 0U;
+
+   // set UIE interrupt enabled
+   REG(TIM6_Base_Addr + 0x0CU) |= (1U << 0U);
+
+   // set CEN
+   REG(TIM6_Base_Addr) |= (1U << 0U);
+}
+
+/* Timer 6 interrupt handler
+ * Called every 16ms (game refresh step)
+*/
+void TIM6_Handler(void)
+{
+   // clear UIF
+   REG(TIM6_Base_Addr + 0x10U) = 0U;
+}
 
 
 

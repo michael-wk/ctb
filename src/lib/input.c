@@ -22,6 +22,8 @@ void game_input_poll(void)
     vector |= (adc_read_ch(15U));
 
     game_input.d_vector = vector;
+
+
     // read y
     //int db;
     //game_input.d_vector = adc_read();

@@ -46,6 +46,9 @@ void clock_peripherals_enable(void)
     // TIM3 enable
     REG(RCC_Base_Addr + 0x1CU) |= (1U << 1U);
 
+    // TIM6 enable
+    REG(RCC_Base_Addr + 0x1CU) |= (1U << 4U);
+
     // GPIOA enable
     REG(RCC_Base_Addr + 0x14U) |= (1U << 17U);
 
