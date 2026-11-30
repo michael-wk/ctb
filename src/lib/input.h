@@ -9,7 +9,12 @@
 */ 
 void game_input_init(void);
 
-void game_input_poll(void);
+
+// define input pressed bit mask
+#define GAME_INPUT_PRESSED (0x1U << 24)
+
+uint32_t game_input_poll(void);
+//void game_input_poll(void);
 
 #endif
 

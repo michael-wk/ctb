@@ -24,6 +24,8 @@ void adc_init(void);
 // Reads joystic at channel, produces uint16_t reading
 uint16_t adc_read_ch(uint8_t ch);
 
+
+
 // Reads joystick X, Y and produces uint32_t vector
 //uint32_t adc_read(void);
 

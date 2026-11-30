@@ -11,10 +11,6 @@ void adc_init(void)
     gpio_init(ADC_VRX, ANALOG);
     gpio_init(ADC_VRY, ANALOG);
     
-    // configuring SW internal pullup
-    gpio_init(ADC_SW, INPUT);
-    GPIO(GPIO_BANK(ADC_SW))->PUPDR &= ~(0x3U << (((GPIO_PIN(ADC_SW)) * 2)));
-    GPIO(GPIO_BANK(ADC_SW))->PUPDR |= (0x1U << (((GPIO_PIN(ADC_SW)) * 2)));
 
     // ADC clock configuration (PCLK/4 == 12MHz)
     REG(ADC_Base_Addr + 0x10U) &= ~(0x3U << 30U);
@@ -101,8 +97,8 @@ void _adc_configure(void)
     // clear bits 4:3 (12 bit res)
     REG(ADC_Base_Addr + 0x0CU) &= ~(0x3U << 3U);
 
-    // setting left aligned
-    REG(ADC_Base_Addr + 0x0CU) |= (0x1U << 5U);
+    // setting right aligned
+    REG(ADC_Base_Addr + 0x0CU) &= ~(0x1U << 5U);
 
     // setting sample time (7.5 clock cycles required)
     REG(ADC_Base_Addr + 0x14U) = 1;

@@ -131,7 +131,7 @@ int main()
 
     for(;;)
     {
-        game_input_poll();
+        //game_input_poll();
     }
 }
 

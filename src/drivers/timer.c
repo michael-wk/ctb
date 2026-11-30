@@ -1,9 +1,11 @@
 #include "timer.h"
 #include "mem.h"
 #include "gpio.h"
+
 #include "../lib/board.h"
-
-
+#include "../lib/input.h"
+#include "../lib/menu.h"
+#include "../lib/controller.h"
 
 void timer_game_init(void)
 {
@@ -30,11 +32,36 @@ void timer_game_init(void)
 
 /* Timer 6 interrupt handler
  * Called every 16ms (game refresh step)
+ * Task order:
+ *      1) input polled
+ *      2) game stepped
 */
 void TIM6_Handler(void)
 {
    // clear UIF
    REG(TIM6_Base_Addr + 0x10U) = 0U;
+
+   // polling game input
+   uint32_t input = game_input_poll();
+   
+   switch(game_state)
+   {
+       case STATE_MENU:
+           controller_pi_menu(input);
+           break;
+
+       case STATE_STARTING:
+           controller_pi_starting(input);
+           break;
+
+       case STATE_PLAYING:
+           controller_pi_playing(input);
+           break;           
+       
+       case STATE_LEADERBOARD:
+           controller_pi_leaderboard(input);
+           break;
+   }
 }
 
 
