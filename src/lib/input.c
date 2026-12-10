@@ -1,6 +1,6 @@
 #include "input.h"
 #include "../drivers/gpio.h"
-
+#include "../drivers/mem.h"
 
 
 void game_input_init(void)

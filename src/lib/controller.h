@@ -3,10 +3,17 @@
 
 #include <stdint.h>
 
+
+
 // controller relates user input information to game board
 // operations.
 
-// Controller Process Input (controller_pi_x)
+void controller_init(void);
+
+// Controller tick handles the controller wrapa 
+void controller_tick(void);
+
+ // Controller Process Input (controller_pi_x)
 
 /* PI (menu)
  * Menu input X,Y taken

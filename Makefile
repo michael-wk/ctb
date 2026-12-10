@@ -31,7 +31,6 @@ SRCS 	= src/main.c \
 		  src/drivers/timer.c \
 		  src/drivers/interrupt.c \
 		  src/drivers/adc.c \
-
 		  src/lib/board.c \
 		  src/lib/screen.c \
 		  src/lib/input.c \

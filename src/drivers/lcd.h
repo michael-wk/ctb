@@ -21,6 +21,11 @@
 
 #define LCD_ROW1_ADDR   0x40U   // DDRAM address where row 1 starts
 
+// 0 - 15 - row 1, 16 - 31 -> row 2
+#define LCD_ROW_COUNT 16U
+#define LCD_GET_ROW(pos) (uint8_t)(((pos) > (LCD_ROW_COUNT - 1U)) ? 1U : 0U)
+#define LCD_GET_COL(pos) (uint8_t)(((pos) > (LCD_ROW_COUNT - 1U)) ? ((pos) - LCD_ROW_COUNT) : (pos))
+
 /* Runs the HD44780 4-bit init sequence. Needs systick_init() first.
  * Returns 0 on success, nonzero if an I2C write failed.
 */

@@ -2,15 +2,21 @@
 #include "drivers/clock.h"
 #include "drivers/interrupt.h"
 #include "drivers/systick.h"
+#include "drivers/lcd.h"
 
 #include "lib/board.h"
 #include "lib/screen.h"
 #include "lib/input.h"
+#include "lib/menu.h"
+
 /*
 */ 
 
 int main()
 {
+
+    menu_init();
+    
     // Enabling RCC clock & peripherals clock.
     clock_init();
     systick_init();
@@ -19,37 +25,51 @@ int main()
     // Enable interrupts.
     interrupt_peripherals_enable();
 
+
     // Initializing game modules.
     game_board_init();
     game_screen_init();
     game_input_init();
 
-    lcd_init();
+    char* buf = "test";
+    game_screen_write(buf, 4, 16);
+    //
+    
 
-    lcd_byte('H', 1U);
-    lcd_byte('A', 1U);
-    lcd_byte('P', 1U);
-    lcd_byte('P', 1U);
-    lcd_byte('Y', 1U);
-    lcd_byte(' ', 1U);
-    lcd_byte('B', 1U);
-    lcd_byte('I', 1U);
-    lcd_byte('R', 1U);
-    lcd_byte('T', 1U);
-    lcd_byte('H', 1U);
-    lcd_byte('D', 1U);
-    lcd_byte('A', 1U);
-    lcd_byte('Y', 1U);
 
-    lcd_set_cursor(2,0);
+    for(;;)
+    {
+        //game_input_poll();
+    }
+}
 
-    lcd_byte('G', 1U);
-    lcd_byte('E', 1U);
-    lcd_byte('O', 1U);
-    lcd_byte('R', 1U);
-    lcd_byte('G', 1U);
-    lcd_byte('I', 1U);
-    lcd_byte('A', 1U);
+    //lcd_init();
+    ////game_screen_init();
+
+    //lcd_byte('H', 1U);
+    //lcd_byte('A', 1U);
+    //lcd_byte('P', 1U);
+    //lcd_byte('P', 1U);
+    //lcd_byte('Y', 1U);
+    //lcd_byte(' ', 1U);
+    //lcd_byte('B', 1U);
+    //lcd_byte('I', 1U);
+    //lcd_byte('R', 1U);
+    //lcd_byte('T', 1U);
+    //lcd_byte('H', 1U);
+    //lcd_byte('D', 1U);
+    //lcd_byte('A', 1U);
+    //lcd_byte('Y', 1U);
+
+    //lcd_set_cursor(2,0);
+
+    //lcd_byte('G', 1U);
+    //lcd_byte('E', 1U);
+    //lcd_byte('O', 1U);
+    //lcd_byte('R', 1U);
+    //lcd_byte('G', 1U);
+    //lcd_byte('I', 1U);
+    //lcd_byte('A', 1U);
     //// testing I2C lcd
     //while ((REG(I2C1_Base_Addr + I2C_ISR) & I2C_ISR_BUSY ));
     //
@@ -128,13 +148,6 @@ int main()
     //        // successful transfer
     //    }
     //}
-
-    for(;;)
-    {
-        //game_input_poll();
-    }
-}
-
     // i2c debug probing:
     //volatile uint8_t found = 0;
 
