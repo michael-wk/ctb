@@ -10,19 +10,53 @@
  *
 */ 
 
-#define SCREEN_BUF 255
+#define MAX_WRITE_BUFFER 255
 
+#define GET_BUFFER_CHAR(entry)  (uint8_t)((entry))
+#define GET_BUFFER_COORD(entry) (uint8_t)((entry) >> 8U);
+/* gamescreen
+ * - circular buffer of chars to write,
+ *    >  7:0 - character to write
+ *    > 15:8 - screen coordinate
+*/
 static struct
 {
-    volatile uint32_t dirty_status;
-
+    volatile uint16_t dirty[MAX_WRITE_BUFFER];
+    volatile uint8_t ins;
+    volatile uint8_t top;
+    volatile uint8_t size;
 } game_screen;
 
 
+void screen_refresh(void)
+{
+    // flushing buffer
+    while (game_screen.size > 0)
+    {
+        // getting buffer top
+        uint16_t entry = game_screen.dirty[game_screen.top];
+        game_screen.dirty[game_screen.top] = 0;
+        
+        // handling top wrap + decrementing buffer top idx
+        if (game_screen.top == 0) game_screen.top = MAX_WRITE_BUFFER - 1U;
+        else game_screen.top--;
+
+        // setting cursor pos
+        uint8_t pos = GET_BUFFER_COORD(entry);
+        lcd_set_cursor(LCD_GET_ROW(pos), LCD_GET_COL(pos));
+
+        // writing character
+        lcd_byte(GET_BUFFER_CHAR(entry),1U);
+    }
+
+}
+
 void screen_init(void)
 {
-    // initializing game_screen
-    game_screen.dirty_status = 0;
+    // initializing game_screen & buffer
+    game_screen.ins = 0;
+    game_screen.top = 0;
+    game_screen.size = 0;
 
     // initializing I2C1:
     gpio_i2c1_init();
@@ -44,6 +78,3 @@ void screen_write(char* buf, uint8_t size, uint8_t pos)
 }
 
 
-void screen_refresh(void)
-{
-}

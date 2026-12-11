@@ -15,6 +15,12 @@ void screen_update(void);
 void screen_write(char* buf, uint8_t size, uint8_t pos);
 
 
+/* Called every game loop, flushes draw dirty buffer.
+*/ 
 void screen_refresh();
+
+
+// Pushes passed word to the queue write queue
+void screen_enqueue();
 
 #endif

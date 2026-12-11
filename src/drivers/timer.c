@@ -39,7 +39,7 @@ void timer_game_init(void)
 */
 void TIM6_Handler(void)
 {
-   // clear UIF
+   // clear UIF 
    REG(TIM6_Base_Addr + 0x10U) = 0U;
 
    // polling game input
