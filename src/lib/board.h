@@ -19,12 +19,12 @@
 
 /* Initializes game board & allocates matrix.
 */ 
-void game_board_init(void);
+void board_init(void);
 
 /* Steps LED matrix's draw cycle
  * Called 6x per draw frame (once per row)
 */ 
-void game_board_step(void);
+void board_step(void);
 
 
 #endif

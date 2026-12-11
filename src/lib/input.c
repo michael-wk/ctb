@@ -3,7 +3,7 @@
 #include "../drivers/mem.h"
 
 
-void game_input_init(void)
+void input_init(void)
 {
     adc_init();
     
@@ -13,7 +13,7 @@ void game_input_init(void)
     GPIO(GPIO_BANK(ADC_SW))->PUPDR |= (0x1U << (((GPIO_PIN(ADC_SW)) * 2)));
 }
 
-uint32_t game_input_poll(void)
+uint32_t input_poll(void)
 {
     uint32_t input = 0;
 

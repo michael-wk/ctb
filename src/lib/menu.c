@@ -7,3 +7,5 @@ void menu_init()
 {
     game_state = STATE_MENU; 
 }
+
+

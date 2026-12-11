@@ -6,6 +6,7 @@
 #include "../lib/input.h"
 #include "../lib/menu.h"
 #include "../lib/controller.h"
+#include "../lib/screen.h"
 
 void timer_game_init(void)
 {
@@ -42,11 +43,17 @@ void TIM6_Handler(void)
    REG(TIM6_Base_Addr + 0x10U) = 0U;
 
    // polling game input
-   uint32_t input = game_input_poll();
+   uint32_t input = input_poll();
    
    switch(game_state)
    {
        case STATE_MENU:
+           //screen_write("menu", 4, 0);
+           
+           // draw current screen
+           screen_refresh();
+
+           // process current input
            controller_pi_menu(input);
            break;
 
@@ -98,12 +105,12 @@ void timer_led_init(void)
 }
 
 /* Timer 3 interrupt handler4
- * Calls game_board_step() 6 times per LED matrix refresh
+ * Calls board_step() 6 times per LED matrix refresh
 */
 void TIM3_Handler(void)
 {
    // clear UIF
    REG(TIM3_Base_Addr + 0x10U) &= ~(1U);
-   game_board_step();
+   board_step();
    //gpio_debug_matrix_toggle();
 }

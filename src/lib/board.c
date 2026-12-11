@@ -20,7 +20,7 @@ struct
 } game_board;
 
 
-void game_board_init(void)
+void board_init(void)
 {
     // reset state of LED matrix is all off
     // @!!! TEMPORARILY INIT TO 1
@@ -34,7 +34,7 @@ void game_board_init(void)
 }
 
 
-void game_board_step(void)
+void board_step(void)
 {
     // clearing & drawing
     uint8_t prev = MATRIX_PREV_ROW(game_board.row_data);

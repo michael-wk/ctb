@@ -3,6 +3,7 @@
 #include "drivers/interrupt.h"
 #include "drivers/systick.h"
 #include "drivers/lcd.h"
+#include "drivers/timer.h"
 
 #include "lib/board.h"
 #include "lib/screen.h"
@@ -27,24 +28,25 @@ int main()
 
 
     // Initializing game modules.
-    game_board_init();
-    game_screen_init();
-    game_input_init();
+    board_init();
+    screen_init();
+    input_init();
 
-    char* buf = "test";
-    game_screen_write(buf, 4, 16);
+    //char* buf = "penina";
+    //screen_write(buf, 6, 3);
     //
     
 
 
+    timer_game_init();
     for(;;)
     {
-        //game_input_poll();
+        //input_poll();
     }
 }
 
     //lcd_init();
-    ////game_screen_init();
+    ////screen_init();
 
     //lcd_byte('H', 1U);
     //lcd_byte('A', 1U);
