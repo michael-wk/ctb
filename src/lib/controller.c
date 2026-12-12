@@ -34,20 +34,25 @@ void controller_pi_menu(uint32_t input)
 
     // menu filters input into directional vector only:
     
-    if ((INPUT_GET_X(input) > 0) && (input_state.vector != 1))
+    uint16_t x = INPUT_GET_X(input);
+    if ((x > 2500) && (input_state.vector != 1))
     {
         input_state.vector = 1; // db
         //screen.enqueue)
         //screen_enqueue_char('G',0);
-        screen_enqueue_char('G',0);
+        screen_enqueue_char('R',0);
 
     }
-    else if ((INPUT_GET_X(input) == 0) && input_state.vector != 0)
+    else if ((x < 1500) && input_state.vector != 2)
     {
-        input_state.vector = 0;
+        input_state.vector = 2;
         //screen_enqueue_char('E',0);
         screen_enqueue_char('L',0);
 
+    } else if (x > 1500 && x < 2500 && input_state.vector != 0)
+    {
+        input_state.vector = 0;
+        screen_enqueue_char('E',0);
     }
     
 

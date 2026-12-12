@@ -57,8 +57,8 @@ void screen_refresh(void)
         game_screen.dirty[game_screen.top] = 0;
         
         // handling top wrap + decrementing buffer top idx
-        if (game_screen.top == 0) game_screen.top = MAX_WRITE_BUFFER - 1U;
-        else game_screen.top--;
+        if (game_screen.top == MAX_WRITE_BUFFER -1U) game_screen.top = 0;
+        else game_screen.top++;
 
         // setting cursor pos
         uint8_t pos = GET_BUFFER_COORD(entry);
