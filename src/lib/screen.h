@@ -21,6 +21,6 @@ void screen_refresh();
 
 
 // Pushes passed word to the queue write queue
-void screen_enqueue();
+void screen_enqueue_char(const char c, uint8_t pos);
 
 #endif

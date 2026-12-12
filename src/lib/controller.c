@@ -1,4 +1,6 @@
 #include "controller.h"
+#include "screen.h"
+#include "input.h"
 
 static struct
 {
@@ -29,6 +31,26 @@ void controller_tick()
 void controller_pi_menu(uint32_t input)
 {
     controller_tick();
+
+    // menu filters input into directional vector only:
+    
+    if ((INPUT_GET_X(input) > 0) && (input_state.vector != 1))
+    {
+        input_state.vector = 1; // db
+        //screen.enqueue)
+        //screen_enqueue_char('G',0);
+        screen_enqueue_char('G',0);
+
+    }
+    else if ((INPUT_GET_X(input) == 0) && input_state.vector != 0)
+    {
+        input_state.vector = 0;
+        //screen_enqueue_char('E',0);
+        screen_enqueue_char('L',0);
+
+    }
+    
+
 }
 
 

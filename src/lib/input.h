@@ -11,8 +11,10 @@ void input_init(void);
 
 
 // define input pressed bit mask
-#define GAME_INPUT_PRESSED (0x1U << 24)
+#define GAME_INPUT_PRESSED (0x1U << 31)
 
+#define INPUT_GET_X(i) (uint16_t)(((i) >> 12))
+#define INPUT_GET_Y(i) (uint16_t)((i) & 0xFFF)
 
 uint32_t input_poll(void);
 //void input_poll(void);

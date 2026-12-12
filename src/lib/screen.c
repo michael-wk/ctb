@@ -27,6 +27,25 @@ static struct
     volatile uint8_t size;
 } game_screen;
 
+void screen_enqueue_char(const char c, uint8_t pos)
+{
+    // catching case of buffer overflow
+    if ((game_screen.ins == game_screen.top) && game_screen.size != 0)
+    {
+        // !TODO unhandled overflow, just skipping the ins
+        return;
+    }
+
+    // queuing char to end of buffer.
+    uint16_t entry = (pos << 8) | c;
+    game_screen.dirty[game_screen.ins] = entry;
+    
+    // incrementing insert accounting for circular
+    if (game_screen.ins == MAX_WRITE_BUFFER - 1) game_screen.ins = 0;
+    else game_screen.ins++;
+
+    game_screen.size++;
+}
 
 void screen_refresh(void)
 {
@@ -47,8 +66,10 @@ void screen_refresh(void)
 
         // writing character
         lcd_byte(GET_BUFFER_CHAR(entry),1U);
-    }
 
+        game_screen.size--;
+    }
+ 
 }
 
 void screen_init(void)
