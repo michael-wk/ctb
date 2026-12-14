@@ -16,8 +16,8 @@
 int main()
 {
 
-    menu_init();
     
+    menu_init();
     // Enabling RCC clock & peripherals clock.
     clock_init();
     systick_init();
@@ -27,11 +27,13 @@ int main()
     interrupt_peripherals_enable();
 
 
+    
     // Initializing game modules.
     board_init();
     screen_init();
     input_init();
 
+    menu_update_menu(1);
     //char* buf = "penina";
     //screen_write(buf, 6, 3);
     //

@@ -45,15 +45,13 @@ void TIM6_Handler(void)
    // polling game input
    uint32_t input = input_poll();
    
+   // draw current screen
+   screen_refresh();
+  
+
    switch(game_state)
    {
        case STATE_MENU:
-           //screen_write("menu", 4, 0);
-           
-           // draw current screen
-           screen_refresh();
-
-           // process current input
            controller_pi_menu(input);
            break;
 
