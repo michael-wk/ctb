@@ -69,48 +69,59 @@ void menu_update_menu(uint8_t rf)
 
 void menu_update_starting(void)
 {
+    game_state = STATE_STARTING;
     // clears LCD, clears MATRIX.
     screen_write(CLEAR_SCREEN,32,0);
     for (int i = 0; i < MAT_SIZE; i++) game_board.matrix[i] = 0;
 
     // sweeps a diagonal line across the matrix 3 times
-    //for (int i = 0; i < 3; i++)
-    //{
-    //    // diagonal d = row + col, top left (0) to bottom right (MAT_SIZE + MAT_COLS - 2)
-    //    for (int d = 0; d < MAT_SIZE + MAT_COLS - 1; d++)
-    //    {
-    //        // lighting the one LED on diagonal d for each row
-    //        for (int row = 0; row < MAT_SIZE; row++)
-    //        {
-    //            int col = d - row;
-    //            if (col >= 0 && col < MAT_COLS) game_board.matrix[row] = (0x1U << col);
-    //            else game_board.matrix[row] = 0;
-    //        }
-    //        delay_ms(50);
-    //    }
-    //}
+    for (int i = 0; i < 3; i++)
+    {
+        // diagonal d = row + col, top left (0) to bottom right (MAT_SIZE + MAT_COLS - 2)
+        for (int d = 0; d < MAT_SIZE + MAT_COLS - 1; d++)
+        {
+            // lighting the one LED on diagonal d for each row
+            for (int row = 0; row < MAT_SIZE; row++)
+            {
+                int col = d - row;
+                if (col >= 0 && col < MAT_COLS) game_board.matrix[row] = (0x1U << col);
+                else game_board.matrix[row] = 0;
+            }
+            delay_ms(50);
+        }
+    }
 
     // clearing matrix
     for (int row = 0; row < MAT_SIZE; row++) game_board.matrix[row] = 0;
 
     // does the full matrix row 3 times
-    for (int i = 0; i < 3; i++)
+    //for (int i = 0; i < 3; i++)
+    //{
+    //    for (int row = 0; row < MAT_SIZE; row++)
+    //    {
+    //        game_board.matrix[row] = 0xFF;
+    //        delay_ms(25);
+    //        game_board.matrix[row] = 0x0;
+    //        //delay_ms(100);
+    //    }
+    //}
+
+    // flashing the controller row 3 times then setting the controller position
+    for (int i = 0; i < 3; i++) 
     {
-        for (int row = 0; row < MAT_SIZE; row++)
-        {
-            game_board.matrix[row] = 0xFF;
-            delay_ms(25);
-            game_board.matrix[row] = 0x0;
-            //delay_ms(100);
-        }
+        game_board.matrix[MAT_SIZE - 1] = 0xFF;
+        delay_ms(15);
+        game_board.matrix[MAT_SIZE - 1] = 0x0;
     }
+    game_board.matrix[MAT_SIZE - 1] = 1U;
 
     // starting the game
-
+    menu_update_playing();
 }
 
 
 
 void menu_update_playing(void)
 {
+    game_state = STATE_PLAYING;
 }

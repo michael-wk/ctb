@@ -2,6 +2,7 @@
 #include "screen.h"
 #include "input.h"
 #include "menu.h"
+#include "board.h"
 
 static struct
 {
@@ -96,7 +97,6 @@ void controller_pi_menu(uint32_t input)
     // first handling click
     if (input & GAME_INPUT_PRESSED)
     {
-        game_state = STATE_STARTING;
         menu_update_starting();
     }
 
@@ -141,8 +141,53 @@ void controller_pi_starting(uint32_t input)
     // nothing to process?
 }
 
+#define MOVEMENT_DB_SHALLOW (uint16_t)(0x20U)
+#define MOVEMENT_DB_STEEP   (uint16_t)(0x5U)
+
+#define X_MID 2048
+#define X_BAND 300
+
+// left & right bounds check
+#define LBC(cursor)(uint8_t)((cursor) == 0x8U)
+#define RBC(cursor)(uint8_t)((cursor) == 0x1U)
+
 void controller_pi_playing(uint32_t input)
 {
+    controller_tick();
+    // processing input for left and right
+
+    // bit shifting the game board << >> with the debounce
+    // depending on the extent of it
+    
+    // the bounds are determined by:
+    // if x == 1, cant right shift
+    // if x == 8, cant left shift
+
+    uint16_t x = INPUT_GET_X(input);
+
+    // input is in mid range:
+    if (x < X_MID + (X_BAND - 100) && x > X_MID - (X_BAND - 100)) return;
+
+    if (x > X_MID + (X_BAND + 150)) // higher band
+    {
+        if (LBC(game_board.matrix[MAT_SIZE-1]) || debounce_check(MOVEMENT_DB_STEEP)) return;
+        game_board.matrix[MAT_SIZE-1] <<= 1U;
+    }
+    else if (x > X_MID + X_BAND) // lower band
+    {
+        if (LBC(game_board.matrix[MAT_SIZE-1]) || debounce_check(MOVEMENT_DB_SHALLOW)) return;
+        game_board.matrix[MAT_SIZE-1] <<= 1U;
+    }
+    else if (x < X_MID - (X_BAND + 150)) // higher band
+    {
+        if (RBC(game_board.matrix[MAT_SIZE-1]) || debounce_check(MOVEMENT_DB_STEEP)) return;
+        game_board.matrix[MAT_SIZE-1] >>= 1U;
+    }
+    else if (x < X_MID - X_BAND) // lower band
+    {
+        if (RBC(game_board.matrix[MAT_SIZE-1]) || debounce_check(MOVEMENT_DB_SHALLOW)) return;
+        game_board.matrix[MAT_SIZE-1] >>= 1U;
+    }
 }
 
 void controller_pi_leaderboard(uint32_t input)
