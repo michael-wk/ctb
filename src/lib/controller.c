@@ -82,7 +82,9 @@ void controller_tick()
 /* Menu input:
  * filters for UP, DOWN, mouse click
 */
-#define MENU_DB_FACTOR (uint16_t)((1U << 8) | (30U)) // 0 cycles, 30 ticks
+#define MENU_DB_MOVE_FACTOR (uint16_t)((0U << 8) | (30U)) // 0 cycles, 30 ticks
+
+#define MENU_DB_CLICK_FACTOR (uint16_t)((0U <<8) | (20U))
 
 void controller_pi_menu(uint32_t input)
 {
@@ -90,11 +92,19 @@ void controller_pi_menu(uint32_t input)
 
     // filtering input for direction (up, down on Y axis)
     uint16_t y = INPUT_GET_Y(input);
+
+    // first handling click
+    if (input & GAME_INPUT_PRESSED)
+    {
+        game_state = STATE_STARTING;
+        menu_update_starting();
+    }
+
     if (y > 2500 || y < 1500) // case up or down (2 options means the same):
     {
         // assuring debounce:
-        if (debounce_check(MENU_DB_FACTOR)) return;
-
+        if (debounce_check(MENU_DB_MOVE_FACTOR)) return;
+     
         page_info ^= 0b1U;
         menu_update_menu(0);
     }
@@ -128,6 +138,7 @@ void controller_pi_menu(uint32_t input)
 
 void controller_pi_starting(uint32_t input)
 {
+    // nothing to process?
 }
 
 void controller_pi_playing(uint32_t input)

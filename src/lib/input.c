@@ -22,7 +22,7 @@ uint32_t input_poll(void)
     input |= (adc_read_ch(15U));
 
     // getting input value (pressed)
-    if (GPIO(GPIO_BANK(ADC_SW))->IDR & (0x1U << (GPIO_PIN(ADC_SW)))) // pressed
+    if (!(GPIO(GPIO_BANK(ADC_SW))->IDR & (0x1U << (GPIO_PIN(ADC_SW))))) // pressed
     {
         input |= (GAME_INPUT_PRESSED);
     }

@@ -7,18 +7,9 @@
 //    uint8_t row_data;
 //    uint8_t matrix[MAT_SIZE];
 //} game_board
+//
 
-struct
-{
-    /* row data:
-     * bits 15:8 - previously drawn row
-     * bits  7:0 - current drawing row
-    */ 
-    uint16_t row_data;
-    uint8_t matrix[MAT_SIZE];
-
-} game_board;
-
+struct Game_Board game_board;
 
 void board_init(void)
 {

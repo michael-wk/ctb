@@ -89,13 +89,18 @@ void screen_init(void)
 
 void screen_write(char* buf, uint8_t size, uint8_t pos)
 {
-    // getting the origin cursor pos from pos
-    lcd_set_cursor(LCD_GET_ROW(pos), LCD_GET_COL(pos));
-
+    
     for (int i = 0; i < size; i++)
     {
-        lcd_byte(buf[i], 1U);
-    } 
+        screen_enqueue_char(buf[i], pos + i);
+    }
+    // getting the origin cursor pos from pos
+    //lcd_set_cursor(LCD_GET_ROW(pos), LCD_GET_COL(pos));
+
+    //for (int i = 0; i < size; i++)
+    //{
+    //    lcd_byte(buf[i], 1U);
+    //} 
 }
 
 
