@@ -16,6 +16,12 @@
 
 #define MAX_LIVES 5
 
+// playing screen layout
+#define SCORE_POS    6
+#define SCORE_DIGITS 5
+#define LIVES_POS    22
+#define LIVES_DIGITS 1
+
 #define MATRIX_PREV_ROW(row_data) ((uint8_t)((row_data) >> 8U))
 #define MATRIX_CURRENT_ROW(row_data) ((uint8_t)((row_data) & 0xFFU))
 

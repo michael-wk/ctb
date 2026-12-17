@@ -100,7 +100,18 @@ void screen_write(char* buf, uint8_t size, uint8_t pos)
     //for (int i = 0; i < size; i++)
     //{
     //    lcd_byte(buf[i], 1U);
-    //} 
+    //}
+}
+
+void screen_write_num(uint16_t num, uint8_t digits, uint8_t pos)
+{
+    // writing digits right to left, padding leading digits with spaces
+    for (int i = digits - 1; i >= 0; i--)
+    {
+        if (num || i == digits - 1) screen_enqueue_char('0' + (num % 10U), pos + i);
+        else screen_enqueue_char(' ', pos + i);
+        num /= 10U;
+    }
 }
 
 

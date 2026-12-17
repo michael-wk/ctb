@@ -23,4 +23,7 @@ void screen_refresh();
 // Pushes passed word to the queue write queue
 void screen_enqueue_char(const char c, uint8_t pos);
 
+// Writes num as digits characters from position pos (right aligned, space padded)
+void screen_write_num(uint16_t num, uint8_t digits, uint8_t pos);
+
 #endif

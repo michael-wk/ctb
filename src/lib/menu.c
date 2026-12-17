@@ -131,6 +131,9 @@ void menu_update_playing(void)
     game_board.score = 0;
     game_board.lives = MAX_LIVES;
 
-    // writing score label
+    // writing score & lives labels and values
     screen_write("SCORE:", 6, 0);
+    screen_write_num(game_board.score, SCORE_DIGITS, SCORE_POS);
+    screen_write("LIVES:", 6, 16);
+    screen_write_num(game_board.lives, LIVES_DIGITS, LIVES_POS);
 }

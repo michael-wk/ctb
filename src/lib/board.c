@@ -1,5 +1,6 @@
 #include "board.h"
 #include "menu.h"
+#include "screen.h"
 #include "../drivers/gpio.h"
 #include "../drivers/timer.h"
 
@@ -80,8 +81,16 @@ void _register_item(void) // pops item at catch row, registers whether it's hit
     if (top == ins) return;
 
     // checking catch: item column against cursor, losing a life on miss
-    if (ITM_COL(game_board.items[top]) & game_board.matrix[MAT_SIZE-1]) game_board.score++;
-    else game_board.lives--;
+    if (ITM_COL(game_board.items[top]) & game_board.matrix[MAT_SIZE-1])
+    {
+        game_board.score++;
+        screen_write_num(game_board.score, SCORE_DIGITS, SCORE_POS);
+    }
+    else
+    {
+        game_board.lives--;
+        screen_write_num(game_board.lives, LIVES_DIGITS, LIVES_POS);
+    }
 
     // popping top
     game_board.items[top] = 0;
