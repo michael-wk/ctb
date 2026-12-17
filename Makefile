@@ -47,7 +47,7 @@ $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCDIRS) -MMD -MP -c $< -o $@
 
-$(BUILD)/firmware.elf: $(SRCS:.c=.o)
+$(BUILD)/firmware.elf: $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ $(LIBS) -o $@
 
 $(BUILD)/%.bin: $(BUILD)/%.elf
