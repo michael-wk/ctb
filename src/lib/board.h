@@ -14,8 +14,20 @@
 #define MAT_COLS 4
 #define MAT_SIZE 6
 
+#define MAX_LIVES 5
+
 #define MATRIX_PREV_ROW(row_data) ((uint8_t)((row_data) >> 8U))
 #define MATRIX_CURRENT_ROW(row_data) ((uint8_t)((row_data) & 0xFFU))
+
+// position 
+#define MAX_BOARD_ITEMS 7
+
+#define TOP_ITM(itm) (uint8_t)((itm) >> 4U)
+#define INS_ITM(itm) (uint8_t)((itm) & 0xF)
+
+// item: row (7:4), column bit (3:0)
+#define ITM_ROW(itm) (uint8_t)((itm) >> 4U)
+#define ITM_COL(itm) (uint8_t)((itm) & 0xFU)
 
 struct Game_Board
 {
@@ -26,6 +38,15 @@ struct Game_Board
     uint16_t row_data;
     uint8_t matrix[MAT_SIZE];
 
+    // queue of items in matrix
+    // each game beat, every item in this queue will be stepped down one
+    // in the matrix until it's at the player's cursor, in which case the catch
+    // detection will happen
+    uint8_t items[MAX_BOARD_ITEMS];
+    uint8_t itm_ptr; // points to top item (7:4) and insert index (3:0)
+
+    uint16_t score;
+    uint8_t lives;
 };
 
 extern struct Game_Board game_board;
@@ -39,5 +60,9 @@ void board_init(void);
 */ 
 void board_step(void);
 
+
+/* Updates the game board's state each game step
+*/
+void board_game_update(void);
 
 #endif

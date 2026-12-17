@@ -124,4 +124,13 @@ void menu_update_starting(void)
 void menu_update_playing(void)
 {
     game_state = STATE_PLAYING;
+
+    // resetting board items, score & lives
+    for (int i = 0; i < MAX_BOARD_ITEMS; i++) game_board.items[i] = 0;
+    game_board.itm_ptr = 0;
+    game_board.score = 0;
+    game_board.lives = MAX_LIVES;
+
+    // writing score label
+    screen_write("SCORE:", 6, 0);
 }

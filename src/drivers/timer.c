@@ -46,8 +46,7 @@ void TIM6_Handler(void)
    uint32_t input = input_poll();
    
    // draw current screen
-   screen_refresh();
-  
+   screen_refresh(); 
 
    switch(game_state)
    {
@@ -61,6 +60,7 @@ void TIM6_Handler(void)
 
        case STATE_PLAYING:
            controller_pi_playing(input);
+           board_game_update();
            break;           
        
        case STATE_LEADERBOARD:
